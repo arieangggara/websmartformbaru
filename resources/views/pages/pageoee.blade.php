@@ -140,7 +140,7 @@
         /* 🔥 tabulator ikut layar + limit */
         .tabulator {
             width: calc(100vw - 40px) !important;
-            max-width: 1180px !important;
+            max-width: 100% !important;
 
             /* 🔥 FIX syntax */
         }
@@ -841,7 +841,7 @@
 
             margin-left: 240px;
             /* 🔥 ikut sidebar */
-            width: calc(100% - 240px);
+            width: calc(100% - 440px) !important;
             /* 🔥 tidak ketimpa */
 
             transition: all 0.3s ease;
