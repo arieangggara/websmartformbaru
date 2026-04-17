@@ -1,0 +1,1 @@
+<li class="menu-item {{ request()->is('/') ? 'active' : '' }}"></li>
