@@ -2,17 +2,6 @@
 
 @section('content')
     <style>
-        /* ================= BASE ================= */
-        .dashboard-content {
-            padding: 20px;
-        }
-
-        .card {
-            border-radius: 16px;
-            border: 1px solid #E4E6EF;
-            background: #fff;
-        }
-
         /* ================= SIDEBAR ================= */
         .db-sidebar {
             position: fixed;
@@ -24,35 +13,30 @@
             border-right: 1px solid #eee;
             z-index: 9999;
             transition: all 0.3s ease;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
 
-        /* MINI MODE */
+        /* COLLAPSE */
         .db-sidebar.collapsed {
             width: 70px;
         }
 
-        /* HIDE TEXT */
         .db-sidebar.collapsed .menu-title,
         .db-sidebar.collapsed .menu-link span,
         .db-sidebar.collapsed .sidebar-logo a {
             display: none;
         }
 
-        /* CENTER ICON */
         .db-sidebar.collapsed .menu-header,
         .db-sidebar.collapsed .menu-link {
             justify-content: center;
         }
 
-        /* HOVER EXPAND */
         .db-sidebar.collapsed:hover {
             width: 240px;
         }
 
-        /* SHOW TEXT */
         .db-sidebar.collapsed:hover .menu-title,
         .db-sidebar.collapsed:hover .menu-link span,
         .db-sidebar.collapsed:hover .sidebar-logo a {
@@ -71,20 +55,30 @@
             padding: 8px;
         }
 
+        /* SECTION */
         .menu-section {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
+        /* HEADER */
+        /* ===== FIX HEADER HEIGHT ===== */
+
         .menu-header {
-            cursor: pointer;
-            padding: 4px 6px;
-            /* 🔥 lebih kecil */
-            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 30px;
-            /* 🔥 fix tinggi */
+
+            padding: 2px 6px !important;
+            min-height: 24px !important;
+            height: auto !important;
+
+            line-height: 1 !important;
+        }
+
+        /* hilangkan efek kotak besar */
+        .menu-header:hover {
+            background: #f5f8fa;
+            border-radius: 6px;
         }
 
         .menu-header:hover {
@@ -96,43 +90,60 @@
             font-weight: 600;
         }
 
+        /* ICON */
         .menu-icon {
             width: 20px;
             display: flex;
             justify-content: center;
         }
 
-        /* ================= SUBMENU (FIX UTAMA) ================= */
-
-        /* default: hidden */
-        .menu-section .menu-content {
-            display: none;
-            margin-left: -15px;
-            margin-top: 1px;
+        .menu-icon-sm {
+            width: 20px;
+            min-width: 20px;
+            display: flex;
+            justify-content: center;
         }
 
-        /* saat aktif: tampil */
+        /* ================= SUBMENU ================= */
+
+        /* default hidden */
+        .menu-section .menu-content {
+            display: none;
+            padding-left: 14px;
+            margin-top: 2px;
+        }
+
+        /* active */
         .menu-section.active .menu-content {
             display: block;
         }
 
-        /* MINI MODE tetap bisa toggle */
-        .db-sidebar.collapsed .menu-section.active .menu-content {
-            display: block;
+        /* nested */
+        .menu-content .menu-content {
+            padding-left: 20px;
+        }
+
+        .menu-content .menu-content .menu-content {
+            padding-left: 28px;
         }
 
         /* ================= LINK ================= */
+
+        /* 🔥 pakai GRID biar rata */
         .menu-link {
-            margin-bottom: 1px;
-            /* jarak antar anak */
-            font-size: 12px;
-            line-height: 0.6;
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            align-items: center;
+
             padding: 2px 6px;
+            margin-bottom: 1px;
+
+            font-size: 13px;
+            line-height: 1.1;
+
             border-radius: 5px;
             text-decoration: none;
             color: #5e6278;
-            display: flex;
-            align-items: center;
             gap: 6px;
         }
 
@@ -143,22 +154,20 @@
 
         /* ================= ARROW ================= */
         .arrow {
-            display: inline-block;
-            transition: transform 0.2s ease;
             font-size: 10px;
+            transition: 0.2s;
+            pointer-events: none;
+            /* klik tembus */
         }
 
-        /* rotate */
         .menu-section.active .arrow {
             transform: rotate(180deg);
         }
 
-        /* hide saat mini */
         .db-sidebar.collapsed .arrow {
             display: none;
         }
 
-        /* muncul saat hover */
         .db-sidebar.collapsed:hover .arrow {
             display: inline-block;
         }
@@ -170,9 +179,156 @@
             margin-top: -40px;
         }
 
-        /* expand ikut geser */
         .db-sidebar:hover~.dashboard-main {
             margin-left: 240px;
+        }
+
+        /* ================= RESET KACAU ================= */
+        .menu-header,
+        .menu-link,
+        .menu-content {
+            all: unset;
+        }
+
+        /* ================= HEADER ================= */
+        .menu-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+
+            padding: 2px 6px !important;
+            min-height: 24px !important;
+
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .menu-header:hover {
+            background: #f5f8fa;
+        }
+
+        /* ================= TITLE ================= */
+        .menu-title {
+            font-size: 12px !important;
+            font-weight: 600;
+        }
+
+        /* ================= ICON ================= */
+        .menu-icon {
+            width: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu-icon-sm {
+            width: 20px;
+            min-width: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ================= SUBMENU ================= */
+        .menu-section .menu-content {
+            display: none;
+            padding-left: 14px !important;
+            margin-top: 2px !important;
+        }
+
+        .menu-section.active .menu-content {
+            display: block;
+        }
+
+        /* ================= LINK ================= */
+        .menu-link {
+            display: grid !important;
+            grid-template-columns: 20px 1fr;
+
+            align-items: center;
+
+            height: 20px !important;
+            padding: 0 6px !important;
+            margin: 0 !important;
+
+            font-size: 12px;
+            line-height: 1;
+
+            color: #5e6278;
+            text-decoration: none;
+
+            gap: 4px;
+        }
+
+        .menu-link:hover {
+            background: #f1faff;
+            color: #3E97FF;
+        }
+
+        /* ================= ARROW ================= */
+        .arrow {
+            font-size: 10px;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .menu-section.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ================= SPACING ================= */
+        .menu-section {
+            margin-bottom: 4px !important;
+        }
+
+        /* ===== FORCE COMPACT FINAL ===== */
+
+        .db-sidebar .menu-section .menu-header {
+            height: 22px !important;
+            min-height: 22px !important;
+            padding: 0 6px !important;
+        }
+
+        .db-sidebar .menu-section .menu-link {
+            height: 18px !important;
+            min-height: 18px !important;
+            padding: 0 6px !important;
+            margin: 0 !important;
+            line-height: 1 !important;
+
+            display: grid !important;
+            grid-template-columns: 20px 1fr;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .db-sidebar .menu-section .menu-content {
+            padding-top: 6px !important;
+            /* 🔥 ini yang pasti kelihatan */
+            margin-top: 0 !important;
+        }
+
+        .db-sidebar .menu-section {
+            margin-bottom: 3px !important;
+        }
+
+        .menu-section .menu-content {
+            margin-top: 8px !important;
+            /* 🔥 kasih jarak dari header */
+        }
+
+        .menu-section>.menu-content {
+            transform: translateY(3px);
+            /* 🔥 turun dikit */
+        }
+
+        .menu-section>.menu-content>.menu-link:first-child {
+            margin-top: 4px !important;
+            /* 🔥 ini pasti turun */
+        }
+
+        /* kasih jarak antar header dari dalam */
+        .db-sidebar .menu-section+.menu-section .menu-header {
+            margin-top: 8px !important;
+            /* 🔥 ini yang bikin turun */
         }
     </style>
     <!-- SIDEBAR -->
